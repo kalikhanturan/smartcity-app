@@ -1,0 +1,18 @@
+{% extends "city/base.html" %}
+{% block title %}Өтініш №{{ r.pk }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'index' %}">← Басты бет</a>
+<h1>Өтініш №{{ r.pk }}</h1>
+<blockquote class="src">{{ r.text|linebreaksbr }}</blockquote>
+<section class="panel result" id="result">
+  <h2>ЖИ талдауы</h2>
+  <dl>
+    <dt>Санат</dt><dd id="cat">{{ r.category_label }}</dd>
+    <dt>Жеделдік</dt><dd><span class="tag u-{{ r.urgency }}" id="urg">{{ r.urgency_label }}</span></dd>
+    <dt>Жауапты қызмет</dt><dd id="svc">{{ r.service }}</dd>
+    <dt>Қысқаша</dt><dd>{{ r.summary }}</dd>
+    <dt>Келесі әрекет</dt><dd id="next">{{ r.next_step }}</dd>
+  </dl>
+  {% if r.is_demo %}<p class="muted">Бұл жасанды көрсетілім деректері.</p>{% endif %}
+</section>
+{% endblock %}

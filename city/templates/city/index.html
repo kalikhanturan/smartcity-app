@@ -1,0 +1,20 @@
+{% extends "city/base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Қаладағы мәселені жазыңыз — ЖИ жауапты қызметті анықтайды</h1>
+  <p class="muted">Өтінішті жазғаннан кейін жасанды интеллект санатты, жеделдікті және келесі әрекетті көрсетеді.</p>
+  <form method="post" class="stack" id="reportform">{% csrf_token %}
+    {{ form.text }}
+    {% for e in form.text.errors %}<p class="err">{{ e }}</p>{% endfor %}
+    <button class="btn" id="send">Жіберу және талдау</button>
+    <span class="muted hint">Талдау 10–40 секундқа созылуы мүмкін.</span>
+  </form>
+</section>
+<section class="grid">
+  <div class="panel"><h2>Санаттар бойынша ({{ total }})</h2>
+    <ul class="stats">{% for label, n in rows %}<li><span>{{ label }}</span><b>{{ n }}</b></li>{% endfor %}</ul></div>
+  <div class="panel"><h2>Соңғы өтініштер</h2>
+    {% for r in latest %}<a class="item" href="{% url 'detail' r.pk %}"><span class="tag u-{{ r.urgency }}">{{ r.urgency_label }}</span> {{ r.summary }}</a>
+    {% empty %}<p class="muted">Әзірге өтініш жоқ.</p>{% endfor %}</div>
+</section>
+{% endblock %}

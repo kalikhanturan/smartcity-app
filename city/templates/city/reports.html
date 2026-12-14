@@ -1,0 +1,10 @@
+{% extends "city/base.html" %}
+{% block title %}Барлық өтініштер{% endblock %}
+{% block content %}
+<h1>Барлық өтініштер</h1>
+<div class="filters"><a class="{% if not cat %}on{% endif %}" href="?">Барлығы</a>
+{% for k, v in cats.items %}<a class="{% if cat == k %}on{% endif %}" href="?c={{ k }}">{{ v }}</a>{% endfor %}</div>
+<div class="list">{% for r in reports %}
+  <a class="item" href="{% url 'detail' r.pk %}"><span class="tag u-{{ r.urgency }}">{{ r.urgency_label }}</span> <b>{{ r.category_label }}</b> — {{ r.summary }}</a>
+{% empty %}<p class="muted">Өтініш табылмады.</p>{% endfor %}</div>
+{% endblock %}
